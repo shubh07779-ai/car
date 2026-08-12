@@ -1,0 +1,42 @@
+{% extends 'admin_base.html' %}
+{% block admin_body %}
+    
+<div class="card border-0 shadow-sm">
+  <div class="card-header bg-white">
+    <h5 class="mb-0">All Bookings</h5>
+  </div>
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0 align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>#</th>
+          <th>User</th>
+          <th>Car</th>
+          <th>Pickup → Drop</th>
+          <th>Dates</th>
+          <th>Days</th>
+          <th>Amount</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for booking in bookings %}
+        <tr>
+          <td>{{loop.index}}</td>
+          <td>{{booking.name}}</td>
+          <td>{{booking.car_name}}</td>
+          <td>{{booking.pickup_location}} → {{booking.drop_location}}</td>
+          <td>{{booking.pickup_date}} → {{booking.return_date}}</td>
+          <td>{{booking.days}}</td>
+          <td>${{booking.total_amount}}</td>
+          <td><span class="badge bg-warning">{{booking.booking_status}}</span></td>
+          <td><a href="/admin_booking_view/{{booking.id}}" class="btn btn-sm btn-outline-primary">View</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

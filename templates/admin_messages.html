@@ -1,0 +1,41 @@
+{% extends 'admin_base.html' %}
+
+{% block admin_body %}
+<div class="card border-0 shadow-sm">
+  <div class="card-header bg-white">
+    <h5 class="mb-0">Contact Messages</h5>
+  </div>
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Subject</th>
+          <th>Message</th>
+          <th>Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for message in messages %}
+        <tr>
+          <td>{{loop.index}}</td>
+          <td>{{message.name}}</td>
+          <td>{{message.email}}</td>
+          <td>{{message.subject}}</td>
+          <td>{{message.message}}</td>
+          <td>{{message.created_at}}</td>
+          <td>
+            <a href="/message_delete/{{message.id}}" class="btn btn-sm btn-outline-danger">Delete</a>
+            <!-- <a href="{{ url_for('message_delete', id=message.id) }}" class="btn btn-sm btn-outline-danger">Delete</a> -->
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

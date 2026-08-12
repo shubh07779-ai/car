@@ -1,0 +1,105 @@
+{% extends 'admin_base.html' %}
+{% block admin_body %}
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-white">
+        <h6 class="mb-0">Edit Booking</h6>
+      </div>
+      <div class="card-body">
+        <form method="POST" action="/admin_booking_view/{{bookings.id}}">
+          <div class="row g-3">
+
+            <div class="col-md-6">
+              <label class="form-label">Pickup Location</label>
+              <input type="text" name="pickup_location" class="form-control" value="{{bookings.pickup_location}}" required>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Drop Location</label>
+              <input type="text" name="drop_location" class="form-control" value="{{bookings.drop_location}}" required>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Pickup Date</label>
+              <input type="date" name="pickup_date" id="pickup_date" class="form-control datepicker" value="{{bookings.pickup_date}}" required>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Return Date</label>
+              <input type="date" name="return_date" id="return_date" class="form-control datepicker" value="{{bookings.return_date}}" required>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Days</label>
+              <input type="number" name="days" class="form-control" value="{{bookings.days}}" min="1" required>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Total Amount ($)</label>
+              <input type="number" step="0.01" name="total_amount" class="form-control" value="{{bookings.total_amount}}" required>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Status</label>
+              <select name="booking_status" class="form-select" required>
+                <option value="Pending"
+                    {% if bookings.booking_status == "Pending" %}selected{% endif %}>
+                    Pending
+                </option>
+
+                <option value="Approved"
+                    {% if bookings.booking_status == "Approved" %}selected{% endif %}>
+                    Approved
+                </option>
+
+                <option value="Completed"
+                    {% if bookings.booking_status == "Completed" %}selected{% endif %}>
+                    Completed
+                </option>
+
+                <option value="Cancelled"
+                    {% if bookings.booking_status == "Cancelled" %}selected{% endif %}>
+                    Cancelled
+                </option>
+              </select>
+            </div>
+
+            <div class="col-12 mt-4">
+              <button type="submit" class="btn btn-primary">Update Booking</button>
+              <a href="/admin_bookings" class="btn btn-outline-secondary ms-2">Cancel</a>
+            </div>
+
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card border-0 shadow-sm mb-3">
+      <div class="card-header bg-white">
+        <h6 class="mb-0">Customer</h6>
+      </div>
+      <div class="card-body">
+        <p class="mb-1"><strong>{{bookings.name}}</strong></p>
+        <p class="mb-1 text-muted small">{{bookings.email}}</p>
+        <p class="mb-0 text-muted small">{{bookings.phone}}</p>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-white">
+        <h6 class="mb-0">Car</h6>
+      </div>
+      <div class="card-body">
+        <img src="{{ url_for('static', filename='images/' + bookings.image) }}" alt="Car Image" style="max-height: 192px;">
+        <p class="mb-1"><strong>{{bookings.car_name}}</strong></p>
+        <p class="mb-0 text-muted small">${{bookings.price_per_day}} / day</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

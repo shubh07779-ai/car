@@ -1,0 +1,42 @@
+{% extends 'admin_base.html' %}
+{% block admin_body %}
+    
+<div class="row g-4 mb-4">
+  <div class="col-md-3">
+    <div class="card stat-card">
+      <div class="card-body">
+        <h6 class="text-muted">Total Cars</h6>
+        <h2 class="fw-bold">{{total_cars}}</h2>
+        <small class="text-success">{{available_cars}} Available</small>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card stat-card">
+      <div class="card-body">
+        <h6 class="text-muted">Total Bookings</h6>
+        <h2 class="fw-bold">{{ total_bookings }}</h2>
+        <small class="text-warning">{{ pending_bookings }} Pending</small>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card stat-card">
+      <div class="card-body">
+        <h6 class="text-muted">Users</h6>
+        <h2 class="fw-bold">{{ users.total_users }}</h2>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card stat-card">
+      <div class="card-body">
+        <h6 class="text-muted">Messages</h6>
+        <h2 class="fw-bold">{{ messages.total_messages }}</h2>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+{% endblock %}

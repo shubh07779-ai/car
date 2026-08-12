@@ -1,0 +1,31 @@
+{% extends 'admin_base.html' %}
+{% block admin_body %}
+
+
+<div class="card border-0 shadow-sm" style="max-width: 700px;">
+  <div class="card-body p-4">
+    <h5 class="mb-4">Edit Service</h5>
+
+    <form action="/edit_services/{{service.id}}"  method="post">
+      <div class="mb-3">
+        <label class="form-label">Service Name</label>
+        <input type="text" name="name" id="name" value="{{service.service_name}}" class="form-control" placeholder="eg. Car Rental">
+      </div>
+
+        <div class="mb-3">
+          <label class="form-label">Description</label>
+          <input type="text" name="description" id="description" value="{{service.description}}" placeholder="Reliable services." class="form-control" >
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Icon</label>
+          <input type="text" class="form-control" name="icon" id="icon" placeholder="Flaticon-car-1" value="{{service.icon}}">
+        </div>
+
+      <button type="submit" class="btn btn-primary px-4">Save Service</button>
+      <a href="/admin_services" class="btn btn-outline-secondary ms-2">Cancel</a>
+    </form>
+  </div>
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,213 @@
+{% extends 'layout.html' %}
+{% block body %}
+
+<div class="site-section bg-light">
+  <div class="container">
+
+    <div class="row justify-content-center text-center mb-5">
+      <div class="col-7">
+        <h2>Book Your Car</h2>
+        <p>Complete the details below to reserve your vehicle</p>
+      </div>
+    </div>
+
+    <div class="row">
+
+      <div class="col-lg-8 mb-5">
+        <div class="bg-white p-4 p-md-5 shadow-sm">
+
+          <div class="d-flex align-items-center mb-4 pb-3 border-bottom">
+            <img src="{{ url_for('static', filename='images/' + car.image) }}" 
+                 alt="{{ car.car_name }}" 
+                 class="img-fluid mr-4" 
+                 style="width: 160px; height: 100px; object-fit: cover; border-radius: 6px;">
+            <div>
+              <h4 class="mb-1">{{ car.car_name }}</h4>
+              <p class="mb-1 text-primary font-weight-bold">${{ car.price_per_day }} / day</p>
+              <small class="text-muted">
+                {{ car.doors }} Doors • {{ car.seats }} Seats • {{ car.transmission }} • Min age {{ car.min_age }}
+              </small>
+            </div>
+          </div>
+
+        <form action="{{ url_for('confirm_booking', car_id=car.id) }}" method="POST">
+            <div class="form-group row">
+              <div class="col-md-6 mb-3">
+                <label for="name">Name </label>
+                <input type="text" name="name" id="name" value="{{ user.name }}" class="form-control" placeholder="Your full name" required disabled>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="email">Email </label>
+                <input type="email" name="email" value="{{ user.email }}" id="email" class="form-control" placeholder="you@example.com" required disabled>
+              </div>
+            </div>
+
+            <div class="form-group row">
+              <div class="col-md-6 mb-3">
+                <label for="phone">Phone Number</label>
+                <input type="tel" name="phone" value="{{ user.phone }}" id="phone" class="form-control" placeholder="+1 234 567 890" required disabled>
+              </div>
+              
+            </div>
+
+            <div class="form-group row">
+                <div class="col-md-6 mb-3">
+                <label for="pickup_location">Pickup Location *</label>
+                <input type="text" name="pickup_location" id="pickup_location" class="form-control" placeholder="City or address" required>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="drop_location">Drop-off Location *</label>
+                <input type="text" name="drop_location" id="drop_location" class="form-control" placeholder="City or address" required>
+              </div>
+              <!-- <div class="col-md-6 mb-3">
+                <label for="days">Number of Days</label>
+                <input type="number" name="days" id="days" class="form-control" min="1" value="1" readonly>
+              </div> -->
+            </div>
+
+            <div class="form-group row">
+              <div class="col-md-6 mb-3">
+                <label for="pickup_date">Pickup Date *</label>
+                <input type="text" name="pickup_date" id="pickup_date" class="form-control datepicker" placeholder="Select date" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="return_date">Return Date *</label>
+                <input type="text" name="return_date" id="return_date" class="form-control datepicker" placeholder="Select date" required>
+              </div>
+            </div>
+
+            <!-- <div class="form-group mb-4">
+              <label for="notes">Additional Notes (optional)</label>
+              <textarea name="notes" id="notes" class="form-control" rows="4" placeholder="Any special requests..."></textarea>
+            </div> -->
+
+            <!-- <div class="form-group form-check mb-4">
+              <input type="checkbox" class="form-check-input" id="terms" required>
+              <label class="form-check-label" for="terms">
+                I agree to the <a href="#">Terms & Conditions</a>
+              </label>
+            </div> -->
+
+            <button type="submit" class="btn btn-primary btn-block py-3">
+              Confirm Booking
+            </button>
+          </form>
+
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="bg-white p-4 shadow-sm sticky-top" style="top: 100px;">
+          <h4 class="mb-4">Booking Summary</h4>
+
+          <div class="d-flex mb-3">
+            <img src="{{ url_for('static', filename='images/' + car.image) }}" 
+                 alt="{{ car.car_name }}" 
+                 class="img-fluid mr-3" 
+                 style="width: 80px; height: 55px; object-fit: cover; border-radius: 4px;">
+            <div>
+              <h6 class="mb-0">{{ car.car_name }}</h6>
+              <small class="text-muted">${{ car.price_per_day }} / day</small>
+            </div>
+          </div>
+
+          <hr>
+
+          <div class="d-flex justify-content-between mb-2">
+            <span>Price per day</span>
+            <span>${{ car.price_per_day }}</span>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span>Days</span>
+            <span id="summary-days">days</span>
+          </div>
+          <!-- <div class="d-flex justify-content-between mb-2">
+            <span>Subtotal</span>
+            <span id="summary-subtotal">${{ car.price_per_day }}</span>
+          </div> -->
+
+          <hr>
+
+          <div class="d-flex justify-content-between align-items-center">
+            <strong>Total</strong>
+            <strong class="text-primary h4 mb-0" id="summary-total">${{ car.price_per_day }}</strong>
+          </div>
+
+          <p class="small text-muted mt-3 mb-0">
+            Payment will be collected at pickup. Free cancellation up to 24 hours before.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const pickup = document.getElementById("pickup_date");
+    const dropoff = document.getElementById("return_date");
+
+    const summaryDays = document.getElementById("summary-days");
+    const summaryTotal = document.getElementById("summary-total");
+
+    const pricePerDay = Number("{{ car.price_per_day }}");
+
+    function updateSummary() {
+
+        if (pickup.value === "" || dropoff.value === "") {
+            summaryDays.textContent = "0";
+            summaryTotal.textContent = "$0";
+            return;
+        }
+
+        // Date format: MM/DD/YYYY
+        const p = pickup.value.split("/");
+        const r = dropoff.value.split("/");
+
+        const pickupDate = new Date(p[2], p[0] - 1, p[1]);
+        const returnDate = new Date(r[2], r[0] - 1, r[1]);
+
+        const diff = returnDate - pickupDate;
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24)) + 1;
+
+        if (days <= 0 || isNaN(days)) {
+            summaryDays.textContent = "0";
+            summaryTotal.textContent = "$0";
+            return;
+        }
+
+        const total = days * pricePerDay;
+
+        summaryDays.textContent = days;
+        summaryTotal.textContent = "$" + total;
+    }
+
+    // Normal events
+    pickup.addEventListener("change", updateSummary);
+    dropoff.addEventListener("change", updateSummary);
+    pickup.addEventListener("input", updateSummary);
+    dropoff.addEventListener("input", updateSummary);
+
+    // Bootstrap/jQuery datepicker event
+    if (window.jQuery) {
+        $(".datepicker").on("changeDate", function () {
+            updateSummary();
+        });
+    }
+
+    // Run once on page load
+    updateSummary();
+
+});
+</script>
+
+{% endblock %}
+
+{% block pg_header %}
+  Book Car
+{% endblock %}

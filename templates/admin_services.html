@@ -1,0 +1,39 @@
+{% extends 'admin_base.html' %}
+{% block admin_body %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="mb-0">Manage Services</h4>
+  <a href="/add_services" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Add Service</a>
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>#</th>
+          <th>Service Name</th>
+          <th>Description</th>
+          <th>Icon</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for service in services %}
+            
+        <tr>
+          <td>{{service.id}}</td>
+          <td>{{service.service_name}}</td>
+          <td>{{service.description}}</td>
+          <td>{{service.icon}}</td>
+          <td>
+            <a href="/edit_services/{{service.id}}" class="btn btn-sm btn-outline-primary">Edit</a>
+            <a href="/delete_services/{{service.id}}" class="btn btn-sm btn-outline-danger">Delete</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'layout.html' %}
+{% block pg_header %}
+  Our Services
+{% endblock %}
+{% block body %}
+  
+    <div class="site-section">
+      <div class="container">
+        <div class="row">
+          {% for service in services %}
+            
+            <div class="col-lg-4 mb-4 mb-lg-5">
+              <div class="service-1 dark">
+                <span class="service-1-icon">
+                  <span class="{{ service.icon }}"></span>
+                </span>
+                <div class="service-1-contents">
+                  <h3>{{ service.service_name }}</h3>
+                  <p>{{ service.description }}</p>
+                </div>
+              </div>
+            </div>
+
+          {% endfor %}
+
+        </div>
+      </div>
+    </div>
+
+
+{% endblock %}

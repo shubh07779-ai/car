@@ -1,0 +1,53 @@
+{% extends 'layout.html' %}
+{% block pg_header %}
+  Our For Rent Car
+{% endblock %}
+{% block body %}
+  
+    <div class="site-section bg-light">
+      <div class="container">
+        <div class="row">
+
+          {% for car in cars %}
+            
+          
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="item-1">
+                <a><img src="{{ url_for('static', filename='images/' + car.image)}}" alt="Image" class="img-fluid"></a>
+                <div class="item-1-contents">
+                  <div class="text-center">
+                  <h3><a>{{ car.car_name }}</a></h3>
+                  <div class="rent-price"><span>${{car.price_per_day}}/</span>day</div>
+                  </div>
+                  <ul class="specs">
+                    <li>
+                      <span>Doors</span>
+                      <span class="spec">{{ car.doors }}</span>
+                    </li>
+                    <li>
+                      <span>Seats</span>
+                      <span class="spec">{{ car.seats }}</span>
+                    </li>
+                    <li>
+                      <span>Transmission</span>
+                      <span class="spec">{{ car.transmission }}</span>
+                    </li>
+                    <li>
+                      <span>Minium age</span>
+                      <span class="spec">{{ car.min_age }} years</span>
+                    </li>
+                  </ul>
+                  <div class="d-flex action">
+                    <a href="{{ url_for('booking', car_id = car.id) }}" class="btn btn-primary">Rent Now</a>
+                  </div>
+                </div>
+              </div>
+          </div>
+
+          {% endfor %}
+
+        </div>
+      </div>
+    </div>
+
+{% endblock %}

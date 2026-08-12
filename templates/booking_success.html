@@ -1,0 +1,95 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="site-section bg-light">
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-md-8">
+
+                <div class="card shadow">
+
+                    <div class="card-body text-center p-5">
+
+                        <div class="mb-4">
+                            <i class="fa fa-check-circle text-success" style="font-size:70px;"></i>
+                        </div>
+
+                        <h2 class="text-success mb-3">
+                            Booking Successful!
+                        </h2>
+
+                        <p class="text-muted">
+                            Your car has been booked successfully.
+                        </p>
+
+                        <hr>
+
+                        <img src="{{ url_for('static', filename='images/' + car.image) }}"
+                             class="img-fluid rounded mb-4"
+                             style="width:300px;">
+
+                        <h4>{{ car.car_name }}</h4>
+
+                        <table class="table table-bordered mt-4">
+
+                            <tr>
+                                <th>Pickup Location</th>
+                                <td>{{ booking.pickup_location }}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Drop Location</th>
+                                <td>{{ booking.drop_location }}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Pickup Date</th>
+                                <td>{{ booking.pickup_date }}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Return Date</th>
+                                <td>{{ booking.return_date }}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Total Days</th>
+                                <td>{{ days }}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Total Amount</th>
+                                <td><strong>${{ total_amount }}</strong></td>
+                            </tr>
+
+                            <tr>
+                                <th>Status</th>
+                                <td>
+                                    <span class="badge badge-success">
+                                        Confirmed
+                                    </span>
+                                </td>
+                            </tr>
+
+                        </table>
+
+                        <a href="{{ url_for('cars') }}"
+                           class="btn btn-outline-secondary mt-3">
+                            Back to Cars
+                        </a> 
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

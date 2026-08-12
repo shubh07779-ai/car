@@ -1,0 +1,70 @@
+{% extends 'admin_base.html' %}
+{% block admin_body %}
+
+
+<div class="card border-0 shadow-sm" style="max-width: 700px;">
+  <div class="card-body p-4">
+    <h5 class="mb-4">Edit Car</h5>
+
+    <form action="{{ url_for('car_edit', id=car.id) }}" enctype="multipart/form-data" method="post">
+      <div class="mb-3">
+        <label class="form-label">Car Name</label>
+        <input type="text" name="name" id="name" value="{{car.car_name}}" class="form-control" placeholder="eg. Range Rover Sport">
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Price per Day ($)</label>
+          <input type="number" name="price" id="price" value="{{car.price_per_day}}" placeholder="480" class="form-control" >
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Min Age</label>
+          <input type="number" class="form-control" name="min_age" id="min_age" placeholder="18" value="{{car.min_age}}">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Doors</label>
+          <input type="number" name="doors" id="doors" value="{{car.doors}}" class="form-control" placeholder="4">
+        </div>
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Seats</label>
+          <input type="number" class="form-control" name="seats" id="seats" value="{{car.seats}}" placeholder="4">
+        </div>
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Transmission</label>
+          <input type="text" class="form-control" name="transmission" id="transmission" value="{{car.transmission}}" placeholder="Automatic">
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Status</label>
+        <select class="form-select" name="status" id="status" value="{{car.status}}">
+          <option>Available</option>
+          <option>Booked</option>
+        </select>
+        <!-- <input type="text" class="form-control" name="status" id="status" value="{{car.status}}"> -->
+      </div>
+
+      {% if car.image %}
+      <div class="mb-3">
+        <label class="form-label">Current Car Image</label>
+          <div>
+          <img src="{{ url_for('static', filename='images/' + car.image) }}" width="200">
+          </div>
+        </div>
+      {% endif %}
+       <div class="mb-4">
+        <label class="form-label">Car Image</label>
+        <input type="file" name="image" id="image" class="form-control">
+      </div>
+
+      <button type="submit" class="btn btn-primary px-4">Save Car</button>
+      <a href="/admin_cars" class="btn btn-outline-secondary ms-2">Cancel</a>
+    </form>
+  </div>
+</div>
+
+
+{% endblock %}

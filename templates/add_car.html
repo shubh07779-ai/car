@@ -1,0 +1,53 @@
+{% extends 'admin_base.html' %}
+{% block admin_body %}
+
+
+<div class="card border-0 shadow-sm" style="max-width: 700px;">
+  <div class="card-body p-4">
+    <h5 class="mb-4">Add New Car</h5>
+
+    <form action="/add_car" enctype="multipart/form-data" method="post">
+      <div class="mb-3">
+        <label class="form-label">Car Name</label>
+        <input type="text" name="name" id="name" class="form-control" placeholder="eg. Range Rover Sport">
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Price per Day ($)</label>
+          <input type="number" name="price" id="price" placeholder="480" class="form-control" >
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Min Age</label>
+          <input type="number" class="form-control" name="min_age" id="min_age" placeholder="18">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Doors</label>
+          <input type="number" name="doors" id="doors" class="form-control" placeholder="4">
+        </div>
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Seats</label>
+          <input type="number" class="form-control" name="seats" id="seats" placeholder="4">
+        </div>
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Transmission</label>
+          <input type="text" class="form-control" name="transmission" id="transmission" placeholder="Automatic">
+        </div>
+      </div>
+
+       <div class="mb-4">
+        <label class="form-label">Car Image</label>
+        <input type="file" name="image" id="image" class="form-control">
+      </div>
+
+      <button type="submit" class="btn btn-primary px-4">Save Car</button>
+      <a href="/admin_cars" class="btn btn-outline-secondary ms-2">Cancel</a>
+    </form>
+  </div>
+</div>
+
+
+{% endblock %}
